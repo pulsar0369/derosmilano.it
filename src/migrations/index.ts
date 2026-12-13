@@ -1,5 +1,6 @@
 import * as migration_20261213_141003_initial from './20261213_141003_initial';
 import * as migration_20261213_143500_menu_pdf_documents from './20261213_143500_menu_pdf_documents';
+import * as migration_20261213_152142_whatsapp_contact from './20261213_152142_whatsapp_contact';
 
 export const migrations = [
   {
@@ -10,6 +11,11 @@ export const migrations = [
   {
     up: migration_20261213_143500_menu_pdf_documents.up,
     down: migration_20261213_143500_menu_pdf_documents.down,
-    name: '20261213_143500_menu_pdf_documents'
+    name: '20261213_143500_menu_pdf_documents',
+  },
+  {
+    up: migration_20261213_152142_whatsapp_contact.up,
+    down: migration_20261213_152142_whatsapp_contact.down,
+    name: '20261213_152142_whatsapp_contact'
   },
 ];

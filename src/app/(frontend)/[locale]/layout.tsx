@@ -7,10 +7,11 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import type { ReactNode } from 'react'
 
+import { restaurantWhatsappHref, WhatsAppFloatingButton } from '@/components/contact/WhatsApp'
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 import { routing } from '@/i18n/routing'
-import { getSeoDefaults } from '@/lib/queries'
+import { getRestaurantInfo, getSeoDefaults } from '@/lib/queries'
 import { isIndexable, siteURL } from '@/lib/seo'
 
 const display = Cormorant_Garamond({
@@ -46,7 +47,11 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) return {}
   const seo = await getSeoDefaults(locale)
@@ -60,14 +65,24 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   }
 }
 
-export default async function LocaleLayout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: ReactNode
+  params: Promise<{ locale: string }>
+}) {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
-  const t = await getTranslations('nav')
+  const [t, info] = await Promise.all([getTranslations('nav'), getRestaurantInfo(locale)])
+  const whatsapp = await restaurantWhatsappHref(info)
 
   return (
-    <html lang={locale} className={`${display.variable} ${displayItalic.variable} ${sans.variable}`}>
+    <html
+      lang={locale}
+      className={`${display.variable} ${displayItalic.variable} ${sans.variable}`}
+    >
       <body className="flex min-h-svh flex-col">
         <NextIntlClientProvider>
           <a
@@ -81,6 +96,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             {children}
           </main>
           <SiteFooter locale={locale} />
+          {whatsapp ? <WhatsAppFloatingButton href={whatsapp} /> : null}
         </NextIntlClientProvider>
       </body>
     </html>

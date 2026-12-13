@@ -5,6 +5,7 @@ import { httpsUrlField } from '../fields/link'
 import { sourceNoteField } from '../fields/review'
 import { revalidateGlobal } from '../hooks/revalidate'
 import { PHONE_PATTERN } from '@/lib/validation'
+import { whatsappDigits } from '@/lib/whatsapp'
 
 const confirmedBox = (name: string, label: string) => ({
   name,
@@ -68,8 +69,19 @@ export const RestaurantInfo: GlobalConfig = {
                   type: 'row',
                   fields: [
                     { name: 'city', type: 'text', maxLength: 80 },
-                    { name: 'region', type: 'text', maxLength: 80, admin: { description: 'e.g. MI' } },
-                    { name: 'country', type: 'text', maxLength: 2, defaultValue: 'IT', admin: { description: 'ISO code' } },
+                    {
+                      name: 'region',
+                      type: 'text',
+                      maxLength: 80,
+                      admin: { description: 'e.g. MI' },
+                    },
+                    {
+                      name: 'country',
+                      type: 'text',
+                      maxLength: 2,
+                      defaultValue: 'IT',
+                      admin: { description: 'ISO code' },
+                    },
                   ],
                 },
               ],
@@ -97,6 +109,31 @@ export const RestaurantInfo: GlobalConfig = {
                 !value || PHONE_PATTERN.test(value) || 'Enter a valid phone number.',
             },
             { name: 'email', type: 'email' },
+            {
+              name: 'whatsapp',
+              label: 'WhatsApp number',
+              type: 'text',
+              maxLength: 24,
+              admin: {
+                description:
+                  'Optional. With the country code, e.g. +39 333 123 4567. The WhatsApp chat button appears on the website only when this is filled in: use the restaurant’s own WhatsApp (Business) number, answered by staff.',
+              },
+              validate: (value: string | null | undefined) =>
+                !value ||
+                whatsappDigits(value) !== null ||
+                'Enter the number with the country code, e.g. +39 333 123 4567.',
+            },
+            {
+              name: 'whatsappMessage',
+              label: 'WhatsApp pre-filled message',
+              type: 'text',
+              localized: true,
+              maxLength: 200,
+              admin: {
+                description:
+                  'Text the guest finds ready to send (they can edit it). Leave empty to use the standard greeting.',
+              },
+            },
             httpsUrlField('mapsUrl', 'Google Maps link'),
           ],
         },
@@ -110,7 +147,8 @@ export const RestaurantInfo: GlobalConfig = {
         },
         {
           label: 'Confirmation',
-          description: 'Tick only facts the restaurant has confirmed. Unconfirmed facts are left out of search-engine data.',
+          description:
+            'Tick only facts the restaurant has confirmed. Unconfirmed facts are left out of search-engine data.',
           fields: [
             {
               name: 'confirmed',

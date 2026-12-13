@@ -1018,6 +1018,14 @@ export interface RestaurantInfo {
    */
   phone?: string | null;
   email?: string | null;
+  /**
+   * Optional. With the country code, e.g. +39 333 123 4567. The WhatsApp chat button appears on the website only when this is filled in: use the restaurant’s own WhatsApp (Business) number, answered by staff.
+   */
+  whatsapp?: string | null;
+  /**
+   * Text the guest finds ready to send (they can edit it). Leave empty to use the standard greeting.
+   */
+  whatsappMessage?: string | null;
   mapsUrl?: string | null;
   legalName?: string | null;
   vatNumber?: string | null;
@@ -1267,6 +1275,8 @@ export interface RestaurantInfoSelect<T extends boolean = true> {
       };
   phone?: T;
   email?: T;
+  whatsapp?: T;
+  whatsappMessage?: T;
   mapsUrl?: T;
   legalName?: T;
   vatNumber?: T;

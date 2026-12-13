@@ -170,5 +170,10 @@
     "placeholderImage": "Illustrative image",
     "newTab": "(opens in a new tab)",
     "draftNotice": "Content awaiting confirmation by the restaurant."
+  },
+  "whatsapp": {
+    "label": "WhatsApp",
+    "chat": "Message us on WhatsApp",
+    "defaultMessage": "Hello, I would like some information about DeRos."
   }
 }

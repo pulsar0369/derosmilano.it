@@ -337,3 +337,17 @@ SEO scores 69 on every page **only because of the deliberate staging `noindex`**
 - **Interactive prompt during the build.** The seed step had pushed the schema in development mode, which made the build stop with a
   question. Schema push is now always off on Vercel.
 - **Homepage gallery gap.** The last frame now spans the full width.
+
+## 13. Added after the report: WhatsApp chat button
+
+- **Where it appears:** a round WhatsApp button at the bottom right of every page, plus a WhatsApp entry on the
+  contact page, in the homepage "visit" section and in the footer.
+- **How it works:** a plain link to `https://wa.me/<number>` with a pre-filled greeting in the visitor's language.
+  There is no script and there are no cookies; nothing reaches WhatsApp until the visitor taps the button.
+- **It is off until the restaurant gives its number.** Nothing is shown while _Restaurant info → WhatsApp number_ is
+  empty. The number must include the country code (`+39 …`), and the admin rejects anything else.
+- **Greeting:** _WhatsApp pre-filled message_ sets it per language. If left empty, the standard greeting is used.
+- **Privacy:** the privacy and cookie pages now mention WhatsApp (Meta), in the live pages and the starting content.
+- **Tests:** unit (number validation and link building), integration (the admin rejects numbers without a country
+  code), end-to-end (no button without a number) and axe accessibility checks with the button shown.
+  - Results: 44 unit, 19 integration and 68 end-to-end tests pass.

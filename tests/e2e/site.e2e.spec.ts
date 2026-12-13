@@ -87,6 +87,15 @@ test('menu shows the published dishes without invented prices', async ({ page })
   await expect(page.getByText('Red Tuna carpaccio with fresh wasabi').first()).toBeVisible()
 })
 
+test('shows no WhatsApp button until the restaurant’s number is set in the CMS', async ({
+  page,
+}) => {
+  for (const path of ['/', '/contatti']) {
+    await page.goto(path)
+    await expect(page.locator('a[href^="https://wa.me/"]')).toHaveCount(0)
+  }
+})
+
 test('map loads from Google only after a click', async ({ page }) => {
   await page.goto('/dove-siamo')
   await expect(page.locator('iframe')).toHaveCount(0)

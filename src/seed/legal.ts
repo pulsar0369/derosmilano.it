@@ -26,7 +26,7 @@ export const PRIVACY: Record<'it' | 'en', { title: string; intro: string; body: 
       { h2: 'Conservazione' },
       'Le richieste di prenotazione e i messaggi sono cancellati automaticamente dopo [DA CONFERMARE: 24 mesi]. I dati tecnici anti-abuso sono cancellati entro pochi giorni.',
       { h2: 'Destinatari' },
-      'I dati sono trattati dal personale del ristorante e da fornitori che agiscono come responsabili del trattamento: hosting del sito (Vercel), database (Neon) ed invio email (Resend). Le prenotazioni online effettuate tramite SevenRooms sono trattate da SevenRooms secondo la propria informativa. La mappa di Google viene caricata solo se clicchi su «Mostra la mappa».',
+      'I dati sono trattati dal personale del ristorante e da fornitori che agiscono come responsabili del trattamento: hosting del sito (Vercel), database (Neon) ed invio email (Resend). Le prenotazioni online effettuate tramite SevenRooms sono trattate da SevenRooms secondo la propria informativa. La mappa di Google viene caricata solo se clicchi su «Mostra la mappa». Se scegli di scriverci su WhatsApp, la conversazione è trattata anche da WhatsApp (Meta) secondo la propria informativa.',
       { h2: 'I tuoi diritti' },
       'Puoi chiedere in qualsiasi momento l’accesso, la rettifica, la cancellazione, la limitazione o la portabilità dei tuoi dati e opporti al trattamento, scrivendo a [DA COMPLETARE: email]. Hai inoltre il diritto di proporre reclamo al Garante per la protezione dei dati personali (www.garanteprivacy.it).',
     ],
@@ -51,7 +51,7 @@ export const PRIVACY: Record<'it' | 'en', { title: string; intro: string; body: 
       { h2: 'Retention' },
       'Reservation requests and messages are deleted automatically after [TO BE CONFIRMED: 24 months]. Anti-abuse technical data is deleted within a few days.',
       { h2: 'Recipients' },
-      'Data is processed by the restaurant staff and by providers acting as data processors: website hosting (Vercel), database (Neon) and email delivery (Resend). Online bookings made through SevenRooms are processed by SevenRooms under its own privacy notice. The Google map loads only if you click “Show the map”.',
+      'Data is processed by the restaurant staff and by providers acting as data processors: website hosting (Vercel), database (Neon) and email delivery (Resend). Online bookings made through SevenRooms are processed by SevenRooms under its own privacy notice. The Google map loads only if you click “Show the map”. If you choose to message us on WhatsApp, the conversation is also processed by WhatsApp (Meta) under its own privacy notice.',
       { h2: 'Your rights' },
       'You can ask at any time to access, correct, delete, restrict or port your data, and object to its processing, by writing to [TO BE COMPLETED: email]. You also have the right to lodge a complaint with the Italian data protection authority (www.garanteprivacy.it).',
     ],
@@ -71,6 +71,7 @@ export const COOKIES: Record<'it' | 'en', { title: string; intro: string; body: 
         ul: [
           'Google Maps: la mappa viene caricata solo dopo un tuo clic su «Mostra la mappa». Da quel momento Google può ricevere il tuo indirizzo IP e impostare cookie secondo la propria informativa.',
           'SevenRooms: il pulsante di prenotazione online apre il sito di SevenRooms, che applica la propria cookie policy.',
+          'WhatsApp: il pulsante WhatsApp apre WhatsApp (Meta) solo dopo un tuo clic; il sito non carica alcuno script di WhatsApp.',
         ],
       },
       'Se in futuro verranno aggiunti strumenti di statistica o marketing, questa pagina sarà aggiornata e ti verrà chiesto il consenso prima di attivarli.',
@@ -88,6 +89,7 @@ export const COOKIES: Record<'it' | 'en', { title: string; intro: string; body: 
         ul: [
           'Google Maps: the map loads only after you click “Show the map”. From then on Google may receive your IP address and set cookies under its own policy.',
           'SevenRooms: the online booking button opens the SevenRooms website, which applies its own cookie policy.',
+          'WhatsApp: the WhatsApp button opens WhatsApp (Meta) only after you click it; the site loads no WhatsApp script.',
         ],
       },
       'If analytics or marketing tools are added in future, this page will be updated and your consent will be requested before they are enabled.',

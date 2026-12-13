@@ -154,3 +154,25 @@ describe('formatFileSize', () => {
     expect(formatFileSize(null, 'en')).toBe('')
   })
 })
+
+describe('WhatsApp links', () => {
+  it('accepts only international numbers and builds wa.me links', async () => {
+    const { whatsappDigits, whatsappHref } = await import('@/lib/whatsapp')
+    expect(whatsappDigits('+39 333 123 4567')).toBe('393331234567')
+    expect(whatsappDigits('+39 (02) 3651-7680')).toBe('390236517680')
+    // never guess a country code, and reject junk or overlong values
+    expect(whatsappDigits('333 123 4567')).toBeNull()
+    expect(whatsappDigits('+39 333 abc')).toBeNull()
+    expect(whatsappDigits('+1234567')).toBeNull()
+    expect(whatsappDigits('+1234567890123456')).toBeNull()
+    expect(whatsappDigits('')).toBeNull()
+    expect(whatsappDigits(null)).toBeNull()
+
+    expect(whatsappHref('+39 333 123 4567')).toBe('https://wa.me/393331234567')
+    expect(whatsappHref('+39 333 123 4567', 'Buongiorno, un tavolo & più?')).toBe(
+      'https://wa.me/393331234567?text=Buongiorno%2C%20un%20tavolo%20%26%20pi%C3%B9%3F',
+    )
+    expect(whatsappHref('+39 333 123 4567', '   ')).toBe('https://wa.me/393331234567')
+    expect(whatsappHref(undefined, 'Ciao')).toBeNull()
+  })
+})

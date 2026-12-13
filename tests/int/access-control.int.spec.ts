@@ -311,6 +311,23 @@ describe('pages and settings', () => {
     expect(adminView.notifyEmails?.[0]?.email).toBe('staff@test.example')
   })
 
+  it('accepts a WhatsApp number only with its country code', async () => {
+    await expect(
+      payload.updateGlobal({
+        slug: 'restaurant-info',
+        data: { whatsapp: '333 123 4567' },
+        ...as(admin),
+      }),
+    ).rejects.toThrow()
+    const saved = await payload.updateGlobal({
+      slug: 'restaurant-info',
+      data: { whatsapp: '+39 333 123 4567' },
+      ...as(admin),
+    })
+    expect(saved.whatsapp).toBe('+39 333 123 4567')
+    await payload.updateGlobal({ slug: 'restaurant-info', data: { whatsapp: '' }, ...as(admin) })
+  })
+
   it('lets only administrators change restaurant facts', async () => {
     await expect(
       payload.updateGlobal({

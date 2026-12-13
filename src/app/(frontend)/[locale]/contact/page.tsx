@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server'
 
 import { ContactForm } from '@/components/forms/ContactForm'
+import { restaurantWhatsappHref, WhatsAppIcon } from '@/components/contact/WhatsApp'
 import { AddressBlock, telHref } from '@/components/location/AddressBlock'
 import { HoursList } from '@/components/location/HoursList'
 import { Container } from '@/components/ui/Container'
@@ -11,9 +12,18 @@ import { getOpeningHours, getPage, getRestaurantInfo, getSocialLinks } from '@/l
 import { isHttpsUrl } from '@/lib/validation'
 
 export const revalidate = 3600
-export const generateMetadata = pageMetadata('contact', '/contact', { it: 'Contatti', en: 'Contact' })
+export const generateMetadata = pageMetadata('contact', '/contact', {
+  it: 'Contatti',
+  en: 'Contact',
+})
 
-const PLATFORM_NAMES: Record<string, string> = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', tripadvisor: 'Tripadvisor', other: 'Web' }
+const PLATFORM_NAMES: Record<string, string> = {
+  instagram: 'Instagram',
+  facebook: 'Facebook',
+  tiktok: 'TikTok',
+  tripadvisor: 'Tripadvisor',
+  other: 'Web',
+}
 
 export default async function ContactPage({ params }: LocaleParams) {
   const locale = await resolveLocale(params)
@@ -28,6 +38,10 @@ export default async function ContactPage({ params }: LocaleParams) {
     getTranslations('common'),
   ])
   const links = (social.links ?? []).filter((l) => isHttpsUrl(l.url))
+  const [whatsapp, tWhatsapp] = await Promise.all([
+    restaurantWhatsappHref(info),
+    getTranslations('whatsapp'),
+  ])
 
   return (
     <>
@@ -41,7 +55,10 @@ export default async function ContactPage({ params }: LocaleParams) {
           {info.phone ? (
             <div>
               <h2 className="eyebrow mb-4 text-champagne-deep">{t('phoneLabel')}</h2>
-              <a href={telHref(info.phone)} className="font-display text-2xl hover:text-champagne-deep">
+              <a
+                href={telHref(info.phone)}
+                className="font-display text-2xl hover:text-champagne-deep"
+              >
                 {info.phone}
               </a>
             </div>
@@ -49,8 +66,26 @@ export default async function ContactPage({ params }: LocaleParams) {
           {info.email ? (
             <div>
               <h2 className="eyebrow mb-4 text-champagne-deep">{t('emailLabel')}</h2>
-              <a href={`mailto:${info.email}`} className="font-display text-2xl hover:text-champagne-deep">
+              <a
+                href={`mailto:${info.email}`}
+                className="font-display text-2xl hover:text-champagne-deep"
+              >
                 {info.email}
+              </a>
+            </div>
+          ) : null}
+          {whatsapp ? (
+            <div>
+              <h2 className="eyebrow mb-4 text-champagne-deep">{tWhatsapp('label')}</h2>
+              <a
+                href={whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 font-display text-2xl hover:text-champagne-deep"
+              >
+                <WhatsAppIcon className="h-5 w-5 shrink-0" />
+                {tWhatsapp('chat')}
+                <span className="sr-only"> {tCommon('newTab')}</span>
               </a>
             </div>
           ) : null}
@@ -64,7 +99,12 @@ export default async function ContactPage({ params }: LocaleParams) {
               <ul className="space-y-2">
                 {links.map((link) => (
                   <li key={link.id ?? link.url}>
-                    <a href={link.url} target="_blank" rel="noopener noreferrer" className="underline decoration-champagne/50 underline-offset-4 hover:decoration-champagne-deep">
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-champagne/50 underline-offset-4 hover:decoration-champagne-deep"
+                    >
                       {PLATFORM_NAMES[link.platform] ?? link.platform}
                       <span className="sr-only"> {tCommon('newTab')}</span>
                     </a>

@@ -52,22 +52,28 @@ attuale: nulla è stato inventato, e dove manca un dato il sito lo lascia vuoto 
 17. Fascia di prezzo (€€€ o €€€€).
 18. Come arrivare: mezzi pubblici consigliati, parcheggi, accessibilità per persone con disabilità.
 
+**WhatsApp**
+
+19. Volete che i clienti possano scrivervi su WhatsApp dal sito? Se sì, qual è il numero WhatsApp (Business)
+    del ristorante, e chi risponde ai messaggi?
+
 Grazie mille!
 
 ---
 
 ## Dove va ogni risposta nel CMS (https://derosmilano.vercel.app/admin)
 
-| Domanda     | Dove va nel CMS                                                                                              |
-| ----------- | ------------------------------------------------------------------------------------------------------------ |
-| 1           | _Opening hours_ → orari, poi spuntare **Confirmed**                                                          |
-| 2, 4, 17    | _Restaurant info_ → contatti / dati legali / fascia di prezzo, poi spuntare **Confirmed** per ciascun gruppo |
-| 3           | _Reservation settings_ → notification emails                                                                 |
-| 5           | Variabile `DATA_RETENTION_MONTHS` su Vercel                                                                  |
-| 6           | _Reservation settings_ → modalità e link del provider                                                        |
-| 7–11        | _Menu items_ / _Menu categories_ (prezzo, allergeni, "Featured" per i signature); PDF in _Pages → menu_      |
-| 12, 13      | _Pages_ e _Home page_ (togliere **Needs review** dopo l'approvazione)                                        |
-| 14          | _Testimonials_ (approvare solo con permesso confermato)                                                      |
-| 16          | _Media_                                                                                                      |
-| 18          | _Pages → location_                                                                                           |
-| 4 (privacy) | _Pages → privacy_ e _cookies_: sostituire i segnaposto `[DA COMPLETARE]`; serve una revisione legale         |
+| Domanda     | Dove va nel CMS                                                                                                      |
+| ----------- | -------------------------------------------------------------------------------------------------------------------- |
+| 1           | _Opening hours_ → orari, poi spuntare **Confirmed**                                                                  |
+| 2, 4, 17    | _Restaurant info_ → contatti / dati legali / fascia di prezzo, poi spuntare **Confirmed** per ciascun gruppo         |
+| 3           | _Reservation settings_ → notification emails                                                                         |
+| 5           | Variabile `DATA_RETENTION_MONTHS` su Vercel                                                                          |
+| 6           | _Reservation settings_ → modalità e link del provider                                                                |
+| 7–11        | _Menu items_ / _Menu categories_ (prezzo, allergeni, "Featured" per i signature); PDF in _Pages → menu_              |
+| 12, 13      | _Pages_ e _Home page_ (togliere **Needs review** dopo l'approvazione)                                                |
+| 14          | _Testimonials_ (approvare solo con permesso confermato)                                                              |
+| 16          | _Media_                                                                                                              |
+| 18          | _Pages → location_                                                                                                   |
+| 4 (privacy) | _Pages → privacy_ e _cookies_: sostituire i segnaposto `[DA COMPLETARE]`; serve una revisione legale                 |
+| 19          | _Restaurant info_ → _Address & contact_ → **WhatsApp number** (con prefisso, es. +39 …): il pulsante compare da solo |
