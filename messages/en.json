@@ -174,6 +174,11 @@
   "whatsapp": {
     "label": "WhatsApp",
     "chat": "Message us on WhatsApp",
-    "defaultMessage": "Hello, I would like some information about DeRos."
+    "defaultMessage": "Hello, I would like some information about DeRos.",
+    "pendingButton": "WhatsApp: coming soon",
+    "pendingTitle": "WhatsApp coming soon",
+    "pendingText": "Soon you will be able to message us on WhatsApp too. Meanwhile, we are here for you:",
+    "pendingCall": "Call us on {phone}",
+    "pendingWrite": "Write to us with the contact form"
   }
 }

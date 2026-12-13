@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
 
-import { restaurantWhatsappHref } from '@/components/contact/WhatsApp'
+import { restaurantWhatsappHref, showWhatsappButton } from '@/components/contact/WhatsApp'
 import { AddressBlock, telHref } from '@/components/location/AddressBlock'
 import { HoursList } from '@/components/location/HoursList'
 import { Link } from '@/i18n/navigation'
@@ -122,7 +122,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
           className={cn(
             'mx-auto flex w-full max-w-site flex-col gap-6 px-5 py-8 text-sm text-stone-light sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12',
             // keep the last links clear of the floating WhatsApp button
-            whatsapp && 'pb-24 md:pr-24 md:pb-8',
+            showWhatsappButton(info) && 'pb-24 md:pr-24 md:pb-8',
           )}
         >
           <p>

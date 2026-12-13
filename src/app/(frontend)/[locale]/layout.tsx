@@ -7,7 +7,11 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import type { ReactNode } from 'react'
 
-import { restaurantWhatsappHref, WhatsAppFloatingButton } from '@/components/contact/WhatsApp'
+import {
+  restaurantWhatsappHref,
+  showWhatsappButton,
+  WhatsAppFloatingButton,
+} from '@/components/contact/WhatsApp'
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 import { routing } from '@/i18n/routing'
@@ -96,7 +100,9 @@ export default async function LocaleLayout({
             {children}
           </main>
           <SiteFooter locale={locale} />
-          {whatsapp ? <WhatsAppFloatingButton href={whatsapp} /> : null}
+          {showWhatsappButton(info) ? (
+            <WhatsAppFloatingButton href={whatsapp} phone={info.phone} />
+          ) : null}
         </NextIntlClientProvider>
       </body>
     </html>

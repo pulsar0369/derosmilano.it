@@ -344,10 +344,16 @@ SEO scores 69 on every page **only because of the deliberate staging `noindex`**
   contact page, in the homepage "visit" section and in the footer.
 - **How it works:** a plain link to `https://wa.me/<number>` with a pre-filled greeting in the visitor's language.
   There is no script and there are no cookies; nothing reaches WhatsApp until the visitor taps the button.
-- **It is off until the restaurant gives its number.** Nothing is shown while _Restaurant info → WhatsApp number_ is
-  empty. The number must include the country code (`+39 …`), and the admin rejects anything else.
+- **Before the number is known**, the button is still shown, but it never opens WhatsApp: without a number, WhatsApp
+  would send the guest's message to a contact the guest picks, not to DeRos. Instead, a note says "WhatsApp in arrivo"
+  ("coming soon") and offers the phone number and the contact form.
+- **Once the number is entered** in _Restaurant info → WhatsApp number_, the same button opens a chat with DeRos, and
+  WhatsApp links also appear on the contact page, in the "visit" section and in the footer. The number must include
+  the country code (`+39 …`); the admin rejects anything else.
+- **On/off switch:** _Show the WhatsApp button_ (on by default) hides the button completely if the restaurant decides
+  not to use WhatsApp.
 - **Greeting:** _WhatsApp pre-filled message_ sets it per language. If left empty, the standard greeting is used.
 - **Privacy:** the privacy and cookie pages now mention WhatsApp (Meta), in the live pages and the starting content.
 - **Tests:** unit (number validation and link building), integration (the admin rejects numbers without a country
-  code), end-to-end (no button without a number) and axe accessibility checks with the button shown.
+  code), end-to-end (the "coming soon" note, no wa.me link without a number) and axe accessibility checks with the button shown.
   - Results: 44 unit, 19 integration and 68 end-to-end tests pass.

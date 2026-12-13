@@ -110,6 +110,16 @@ export const RestaurantInfo: GlobalConfig = {
             },
             { name: 'email', type: 'email' },
             {
+              name: 'showWhatsapp',
+              label: 'Show the WhatsApp button',
+              type: 'checkbox',
+              defaultValue: true,
+              admin: {
+                description:
+                  'While no number is set, the button only tells guests that WhatsApp is coming soon and offers phone and contact form instead. Untick to hide it completely.',
+              },
+            },
+            {
               name: 'whatsapp',
               label: 'WhatsApp number',
               type: 'text',

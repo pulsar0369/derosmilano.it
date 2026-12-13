@@ -87,13 +87,30 @@ test('menu shows the published dishes without invented prices', async ({ page })
   await expect(page.getByText('Red Tuna carpaccio with fresh wasabi').first()).toBeVisible()
 })
 
-test('shows no WhatsApp button until the restaurant’s number is set in the CMS', async ({
+test('WhatsApp button says “coming soon” and never opens WhatsApp without a number', async ({
   page,
 }) => {
-  for (const path of ['/', '/contatti']) {
-    await page.goto(path)
-    await expect(page.locator('a[href^="https://wa.me/"]')).toHaveCount(0)
-  }
+  await page.goto('/')
+  // No number is set in the CMS: there must be no wa.me link anywhere.
+  await expect(page.locator('a[href^="https://wa.me/"]')).toHaveCount(0)
+
+  const button = page.getByRole('button', { name: 'WhatsApp: in arrivo' })
+  await expect(button).toBeVisible()
+  await button.click()
+  const note = page.locator('#whatsapp-pending')
+  await expect(note).toBeVisible()
+  await expect(note.getByText('WhatsApp in arrivo')).toBeVisible()
+  await expect(note.getByRole('link', { name: /Chiamaci al \+39 02 3651 7680/ })).toHaveAttribute(
+    'href',
+    'tel:+390236517680',
+  )
+  await expect(note.getByRole('link', { name: 'Scrivici dal modulo contatti' })).toHaveAttribute(
+    'href',
+    '/contatti',
+  )
+
+  await page.keyboard.press('Escape')
+  await expect(note).toBeHidden()
 })
 
 test('map loads from Google only after a click', async ({ page }) => {

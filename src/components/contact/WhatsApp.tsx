@@ -1,5 +1,7 @@
 import { getTranslations } from 'next-intl/server'
 
+import { telHref } from '@/components/location/AddressBlock'
+import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/cn'
 import { whatsappHref } from '@/lib/whatsapp'
 import type { RestaurantInfo } from '@/payload-types'
@@ -10,12 +12,16 @@ import type { RestaurantInfo } from '@/payload-types'
  * standard one from the translations.
  */
 export async function restaurantWhatsappHref(
-  info: Pick<RestaurantInfo, 'whatsapp' | 'whatsappMessage'>,
+  info: Pick<RestaurantInfo, 'whatsapp' | 'whatsappMessage' | 'showWhatsapp'>,
 ) {
-  if (!info.whatsapp) return null
+  if (info.showWhatsapp === false || !info.whatsapp) return null
   const t = await getTranslations('whatsapp')
   return whatsappHref(info.whatsapp, info.whatsappMessage || t('defaultMessage'))
 }
+
+/** True unless staff turned the WhatsApp button off in Restaurant info. */
+export const showWhatsappButton = (info: Pick<RestaurantInfo, 'showWhatsapp'>) =>
+  info.showWhatsapp !== false
 
 /** WhatsApp glyph (Simple Icons, CC0). Decorative: the link always carries a text label. */
 export function WhatsAppIcon({ className }: { className?: string }) {
@@ -32,26 +38,72 @@ export function WhatsAppIcon({ className }: { className?: string }) {
   )
 }
 
+const FLOATING_CLASSES = cn(
+  'on-dark fixed right-4 z-30 inline-flex h-14 w-14 items-center justify-center rounded-full border border-champagne/40 bg-olive text-ivory shadow-lg shadow-charcoal/20 transition-colors hover:bg-charcoal hover:text-champagne-light sm:right-6 print:hidden',
+  'bottom-[max(1rem,env(safe-area-inset-bottom))] sm:bottom-6',
+)
+
 /**
- * Floating "chat on WhatsApp" button, bottom right on every page. A plain link: no
- * script, no cookies, nothing is sent to WhatsApp until the visitor clicks.
+ * Floating WhatsApp button, bottom right on every page. No script and no cookies.
+ * - With a number: a plain wa.me link; nothing reaches WhatsApp until the visitor taps it.
+ * - Without a number: it never opens WhatsApp (the message would go to a contact of the
+ *   visitor's choosing, not to DeRos). It opens a note, via the native popover attribute,
+ *   saying WhatsApp is coming soon and offering the phone and the contact form.
  */
-export async function WhatsAppFloatingButton({ href }: { href: string }) {
+export async function WhatsAppFloatingButton({
+  href,
+  phone,
+}: {
+  href: string | null
+  phone?: string | null
+}) {
   const [t, tCommon] = await Promise.all([getTranslations('whatsapp'), getTranslations('common')])
+
+  if (href) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={FLOATING_CLASSES}>
+        <WhatsAppIcon className="h-6 w-6" />
+        <span className="sr-only">
+          {t('chat')} {tCommon('newTab')}
+        </span>
+      </a>
+    )
+  }
+
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={cn(
-        'on-dark fixed right-4 z-30 inline-flex h-14 w-14 items-center justify-center rounded-full border border-champagne/40 bg-olive text-ivory shadow-lg shadow-charcoal/20 transition-colors hover:bg-charcoal hover:text-champagne-light sm:right-6 print:hidden',
-        'bottom-[max(1rem,env(safe-area-inset-bottom))] sm:bottom-6',
-      )}
-    >
-      <WhatsAppIcon className="h-6 w-6" />
-      <span className="sr-only">
-        {t('chat')} {tCommon('newTab')}
-      </span>
-    </a>
+    <>
+      <button type="button" popoverTarget="whatsapp-pending" className={FLOATING_CLASSES}>
+        <WhatsAppIcon className="h-6 w-6" />
+        <span className="sr-only">{t('pendingButton')}</span>
+      </button>
+      <div
+        id="whatsapp-pending"
+        popover="auto"
+        className="on-dark fixed inset-auto right-4 bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.5rem)] m-0 w-[min(20rem,calc(100vw-2rem))] border border-champagne/40 bg-olive p-6 text-ivory shadow-lg shadow-charcoal/30 sm:right-6 sm:bottom-24"
+      >
+        <p className="font-display text-2xl leading-snug">{t('pendingTitle')}</p>
+        <p className="mt-3 text-sm leading-relaxed text-ivory/80">{t('pendingText')}</p>
+        <ul className="mt-5 space-y-3 text-sm">
+          {phone ? (
+            <li>
+              <a
+                href={telHref(phone)}
+                className="underline decoration-champagne/60 underline-offset-4 hover:text-champagne-light"
+              >
+                {t('pendingCall', { phone })}
+              </a>
+            </li>
+          ) : null}
+          <li>
+            <Link
+              href="/contact"
+              className="underline decoration-champagne/60 underline-offset-4 hover:text-champagne-light"
+            >
+              {t('pendingWrite')}
+            </Link>
+          </li>
+        </ul>
+      </div>
+    </>
   )
 }

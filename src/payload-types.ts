@@ -1019,6 +1019,10 @@ export interface RestaurantInfo {
   phone?: string | null;
   email?: string | null;
   /**
+   * While no number is set, the button only tells guests that WhatsApp is coming soon and offers phone and contact form instead. Untick to hide it completely.
+   */
+  showWhatsapp?: boolean | null;
+  /**
    * Optional. With the country code, e.g. +39 333 123 4567. The WhatsApp chat button appears on the website only when this is filled in: use the restaurant’s own WhatsApp (Business) number, answered by staff.
    */
   whatsapp?: string | null;
@@ -1275,6 +1279,7 @@ export interface RestaurantInfoSelect<T extends boolean = true> {
       };
   phone?: T;
   email?: T;
+  showWhatsapp?: T;
   whatsapp?: T;
   whatsappMessage?: T;
   mapsUrl?: T;
