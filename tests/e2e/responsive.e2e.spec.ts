@@ -14,10 +14,17 @@ test.describe('responsive layout', () => {
       const overflowing: string[] = []
       for (const path of PAGES.filter((p) => !p.startsWith('/en') || p === '/en')) {
         await page.goto(path)
-        const extra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+        const extra = await page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth,
+        )
         if (extra > 0) overflowing.push(`${path} (+${extra}px)`)
         if (path === '/' || path === '/menu' || path === '/prenota') {
-          await page.screenshot({ path: testInfo.outputPath(`${width}${path === '/' ? '-home' : path.replace(/\//g, '-')}.png`), fullPage: false })
+          await page.screenshot({
+            path: testInfo.outputPath(
+              `${width}${path === '/' ? '-home' : path.replace(/\//g, '-')}.png`,
+            ),
+            fullPage: false,
+          })
         }
       }
       expect(overflowing).toEqual([])

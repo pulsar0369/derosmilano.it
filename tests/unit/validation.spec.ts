@@ -17,8 +17,23 @@ import {
 
 describe('links', () => {
   it('accepts safe links and blocks dangerous ones', () => {
-    for (const ok of ['/menu', '#top', 'https://example.com', 'mailto:a@b.it', 'tel:+39 02 3651 7680']) expect(isSafeHref(ok)).toBe(true)
-    for (const bad of ['javascript:alert(1)', 'data:text/html,x', '//evil.com', '/\\evil.com', '', 'ftp://x']) expect(isSafeHref(bad)).toBe(false)
+    for (const ok of [
+      '/menu',
+      '#top',
+      'https://example.com',
+      'mailto:a@b.it',
+      'tel:+39 02 3651 7680',
+    ])
+      expect(isSafeHref(ok)).toBe(true)
+    for (const bad of [
+      'javascript:alert(1)',
+      'data:text/html,x',
+      '//evil.com',
+      '/\\evil.com',
+      '',
+      'ftp://x',
+    ])
+      expect(isSafeHref(bad)).toBe(false)
     expect(isHttpsUrl('https://www.sevenrooms.com/reservations/ristorantederos')).toBe(true)
     expect(isHttpsUrl('http://insecure.example')).toBe(false)
   })
@@ -27,7 +42,10 @@ describe('links', () => {
 describe('text helpers', () => {
   it('slugifies Italian text', () => expect(slugify('La Nostra Storìa!')).toBe('la-nostra-storia'))
   it('removes control characters', () => expect(cleanText('  ciao\u0000\u0007 \n')).toBe('ciao'))
-  it('escapes HTML for emails', () => expect(escapeHtml('<b>"Tom" & \'Jerry\'</b>')).toBe('&lt;b&gt;&quot;Tom&quot; &amp; &#39;Jerry&#39;&lt;/b&gt;'))
+  it('escapes HTML for emails', () =>
+    expect(escapeHtml('<b>"Tom" & \'Jerry\'</b>')).toBe(
+      '&lt;b&gt;&quot;Tom&quot; &amp; &#39;Jerry&#39;&lt;/b&gt;',
+    ))
   it('validates real calendar dates', () => {
     expect(isRealDate('2027-02-28')).toBe(true)
     expect(isRealDate('2027-02-30')).toBe(false)
@@ -36,7 +54,14 @@ describe('text helpers', () => {
 })
 
 describe('contact form', () => {
-  const valid = { name: 'Giulia Rossi', email: ' Giulia@Example.IT ', phone: '', subject: 'Evento privato', message: 'Vorrei informazioni per una cena.', consent: 'on' }
+  const valid = {
+    name: 'Giulia Rossi',
+    email: ' Giulia@Example.IT ',
+    phone: '',
+    subject: 'Evento privato',
+    message: 'Vorrei informazioni per una cena.',
+    consent: 'on',
+  }
 
   it('accepts and normalises a valid message', () => {
     const result = contactSchema.parse(valid)
@@ -45,7 +70,14 @@ describe('contact form', () => {
   })
 
   it('returns translation keys for each invalid field', () => {
-    const result = contactSchema.safeParse({ ...valid, name: 'G', email: 'nope', message: 'short', consent: '', phone: 'abc' })
+    const result = contactSchema.safeParse({
+      ...valid,
+      name: 'G',
+      email: 'nope',
+      message: 'short',
+      consent: '',
+      phone: 'abc',
+    })
     expect(result.success).toBe(false)
     if (!result.success) {
       expect(fieldErrorsOf(result.error)).toMatchObject({
@@ -60,10 +92,25 @@ describe('contact form', () => {
 })
 
 describe('reservation request', () => {
-  const rules: ReservationRules = { minGuests: 1, maxGuests: 8, leadTimeHours: 3, bookingWindowDays: 90, timeSlots: ['12:30', '20:00'] }
+  const rules: ReservationRules = {
+    minGuests: 1,
+    maxGuests: 8,
+    leadTimeHours: 3,
+    bookingWindowDays: 90,
+    timeSlots: ['12:30', '20:00'],
+  }
   // 10:00 in Milan on 1 March 2027 (CET = UTC+1).
   const now = new Date('2027-03-01T09:00:00Z')
-  const base = { date: '2027-03-05', time: '20:00', guests: '2', name: 'Marco Bianchi', email: 'marco@example.it', phone: '+39 333 123 4567', notes: '', consent: 'on' }
+  const base = {
+    date: '2027-03-05',
+    time: '20:00',
+    guests: '2',
+    name: 'Marco Bianchi',
+    email: 'marco@example.it',
+    phone: '+39 333 123 4567',
+    notes: '',
+    consent: 'on',
+  }
   const errorsOf = (input: Record<string, string>) => {
     const result = reservationSchema(rules, now).safeParse(input)
     return result.success ? {} : fieldErrorsOf(result.error)

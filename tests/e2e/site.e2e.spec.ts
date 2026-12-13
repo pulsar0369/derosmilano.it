@@ -12,7 +12,9 @@ test.describe('homepage', () => {
     // No testimonials are approved, so the section must not exist.
     await expect(page.getByRole('heading', { name: 'Dicono di noi' })).toHaveCount(0)
 
-    const jsonLd = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent()) ?? '{}')
+    const jsonLd = JSON.parse(
+      (await page.locator('script[type="application/ld+json"]').first().textContent()) ?? '{}',
+    )
     expect(jsonLd['@type']).toContain('Restaurant')
     expect(jsonLd.address.streetAddress).toBe('Via Romagnosi, 4')
     // Hours are not confirmed yet, so they must not be published as structured data.
@@ -94,7 +96,10 @@ test('map loads from Google only after a click', async ({ page }) => {
 
 test('gallery lightbox opens and closes with the keyboard', async ({ page }) => {
   await page.goto('/galleria')
-  await page.getByRole('button', { name: /^Ingrandisci/ }).first().click()
+  await page
+    .getByRole('button', { name: /^Ingrandisci/ })
+    .first()
+    .click()
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeVisible()
   await page.keyboard.press('ArrowRight')
@@ -107,17 +112,24 @@ test.describe('reservations', () => {
   test('links to the existing SevenRooms booking page', async ({ page }) => {
     await page.goto('/prenota')
     const link = page.getByRole('link', { name: /Prenota con SevenRooms/ })
-    await expect(link).toHaveAttribute('href', 'https://www.sevenrooms.com/reservations/ristorantederos')
+    await expect(link).toHaveAttribute(
+      'href',
+      'https://www.sevenrooms.com/reservations/ristorantederos',
+    )
     await expect(link).toHaveAttribute('target', '_blank')
   })
 
   test('validates the request form and never presents a request as confirmed', async ({ page }) => {
     await page.goto('/prenota')
-    await expect(page.getByText('Questa è una richiesta, non una prenotazione confermata')).toBeVisible()
+    await expect(
+      page.getByText('Questa è una richiesta, non una prenotazione confermata'),
+    ).toBeVisible()
 
     await humanPause(page)
     await page.getByRole('button', { name: 'Invia la richiesta' }).click()
-    await expect(page.getByRole('alert').filter({ hasText: 'Controlla i campi evidenziati' })).toBeVisible()
+    await expect(
+      page.getByRole('alert').filter({ hasText: 'Controlla i campi evidenziati' }),
+    ).toBeVisible()
     await expect(page.getByText('Scegli una data valida.')).toBeVisible()
     await expect(page.getByLabel(/Nome e cognome/)).toHaveAttribute('aria-invalid', 'true')
 

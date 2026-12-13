@@ -73,6 +73,7 @@ export interface Config {
     'gallery-images': GalleryImage;
     testimonials: Testimonial;
     media: Media;
+    documents: Document;
     'reservation-requests': ReservationRequest;
     'contact-messages': ContactMessage;
     users: User;
@@ -90,6 +91,7 @@ export interface Config {
     'gallery-images': GalleryImagesSelect<false> | GalleryImagesSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    documents: DocumentsSelect<false> | DocumentsSelect<true>;
     'reservation-requests': ReservationRequestsSelect<false> | ReservationRequestsSelect<true>;
     'contact-messages': ContactMessagesSelect<false> | ContactMessagesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -157,6 +159,10 @@ export interface Page {
   title: string;
   intro?: string | null;
   layout?: (TextBlock | ImageTextBlock)[] | null;
+  /**
+   * Optional, one per language (if the English one is empty, the Italian PDF is offered). The online menu stays the main version; only upload a PDF the restaurant has approved.
+   */
+  menuPdf?: (number | null) | Document;
   meta?: {
     /**
      * Shown in search results (max ~60 characters). Defaults to the page title.
@@ -260,6 +266,29 @@ export interface Media {
    * Where this content came from. Visible to staff only.
    */
   sourceNote?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * Public PDF files, e.g. the downloadable menu. Do not upload private documents.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents".
+ */
+export interface Document {
+  id: number;
+  title: string;
   prefix?: string | null;
   _objectKey?: string | null;
   updatedAt: string;
@@ -537,6 +566,10 @@ export interface PayloadLockedDocument {
         value: number | Media;
       } | null)
     | ({
+        relationTo: 'documents';
+        value: number | Document;
+      } | null)
+    | ({
         relationTo: 'reservation-requests';
         value: number | ReservationRequest;
       } | null)
@@ -608,6 +641,7 @@ export interface PagesSelect<T extends boolean = true> {
         text?: T | TextBlockSelect<T>;
         imageText?: T | ImageTextBlockSelect<T>;
       };
+  menuPdf?: T;
   meta?:
     | T
     | {
@@ -720,6 +754,26 @@ export interface MediaSelect<T extends boolean = true> {
   credit?: T;
   isPlaceholder?: T;
   sourceNote?: T;
+  prefix?: T;
+  _objectKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents_select".
+ */
+export interface DocumentsSelect<T extends boolean = true> {
+  title?: T;
   prefix?: T;
   _objectKey?: T;
   updatedAt?: T;

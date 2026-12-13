@@ -13,7 +13,17 @@ import {
   superAdminFieldLevel,
   superAdminOnly,
 } from '@/payload/access'
-import { canEditContent, canManageReservations, hasRole, isAdminUser, isRole, isStaffUser, isSuperAdmin, ROLES, type Role } from '@/payload/access/roles'
+import {
+  canEditContent,
+  canManageReservations,
+  hasRole,
+  isAdminUser,
+  isRole,
+  isStaffUser,
+  isSuperAdmin,
+  ROLES,
+  type Role,
+} from '@/payload/access/roles'
 
 const user = (role: Role | null, id = 1) => ({ id, role })
 // The access functions only read `req.user`; the rest of the request is irrelevant here.
@@ -28,7 +38,13 @@ describe('role helpers', () => {
   })
 
   it('maps each role to its permissions', () => {
-    const matrix = ROLES.map((r) => [r, isSuperAdmin(user(r)), isAdminUser(user(r)), canEditContent(user(r)), canManageReservations(user(r))])
+    const matrix = ROLES.map((r) => [
+      r,
+      isSuperAdmin(user(r)),
+      isAdminUser(user(r)),
+      canEditContent(user(r)),
+      canManageReservations(user(r)),
+    ])
     expect(matrix).toEqual([
       ['superAdmin', true, true, true, true],
       ['admin', false, true, true, true],
@@ -83,9 +99,16 @@ describe('collection access functions', () => {
   it('shows the public only published, confirmed and available content', () => {
     expect(publishedOrStaff(args(null))).toEqual({ _status: { equals: 'published' } })
     const menu = publicMenuItems(args(null)) as Where
-    expect(menu.and).toEqual([{ _status: { equals: 'published' } }, { verified: { equals: true } }, { available: { equals: true } }])
+    expect(menu.and).toEqual([
+      { _status: { equals: 'published' } },
+      { verified: { equals: true } },
+      { available: { equals: true } },
+    ])
     const testimonials = publicTestimonials(args(null)) as Where
-    expect(testimonials.and).toEqual([{ approved: { equals: true } }, { permissionConfirmed: { equals: true } }])
+    expect(testimonials.and).toEqual([
+      { approved: { equals: true } },
+      { permissionConfirmed: { equals: true } },
+    ])
     expect(publicMenuItems(args(user('editor')))).toBe(true)
   })
 })

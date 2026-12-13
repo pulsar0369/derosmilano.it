@@ -10,6 +10,7 @@ import { fileURLToPath } from 'url'
 import { getServerURL } from './lib/serverURL'
 import { migrations } from './migrations'
 import { ContactMessages } from './payload/collections/ContactMessages'
+import { Documents } from './payload/collections/Documents'
 import { GalleryImages } from './payload/collections/GalleryImages'
 import { Media } from './payload/collections/Media'
 import { MenuCategories } from './payload/collections/MenuCategories'
@@ -53,6 +54,7 @@ export default buildConfig({
     GalleryImages,
     Testimonials,
     Media,
+    Documents,
     ReservationRequests,
     ContactMessages,
     Users,
@@ -97,7 +99,7 @@ export default buildConfig({
     vercelBlobStorage({
       enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
       token: process.env.BLOB_READ_WRITE_TOKEN,
-      collections: { media: true },
+      collections: { media: true, documents: true },
       alwaysInsertFields: true,
       clientUploads: true,
     }),

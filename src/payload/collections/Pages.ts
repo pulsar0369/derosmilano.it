@@ -43,6 +43,18 @@ export const Pages: CollectionConfig = {
     { name: 'title', type: 'text', required: true, localized: true, maxLength: 120 },
     { name: 'intro', type: 'textarea', localized: true, maxLength: 800 },
     { name: 'layout', label: 'Content', type: 'blocks', blocks: pageBlocks },
+    {
+      name: 'menuPdf',
+      label: 'Downloadable menu (PDF)',
+      type: 'upload',
+      relationTo: 'documents',
+      localized: true,
+      admin: {
+        condition: (data) => data?.key === 'menu',
+        description:
+          'Optional, one per language (if the English one is empty, the Italian PDF is offered). The online menu stays the main version; only upload a PDF the restaurant has approved.',
+      },
+    },
     seoGroup,
     needsReviewField(),
     sourceNoteField,

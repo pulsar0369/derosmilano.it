@@ -35,6 +35,7 @@ yarn-error.log*
 
 # local Payload uploads (production uses Vercel Blob)
 /media
+/documents
 
 # test output
 /test-results
@@ -51,6 +52,7 @@ next-env.d.ts
 .env
 
 /media
+/documents
 
 # Playwright
 node_modules/
@@ -65,3 +67,4 @@ node_modules/
 
 # uploads
 /public/media
+/documents

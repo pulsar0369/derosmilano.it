@@ -11,5 +11,9 @@ import config from '../../src/payload.config.js'
 export default async function globalSetup() {
   if (process.env.E2E_BASE_URL) return
   const payload = await getPayload({ config })
-  await payload.delete({ collection: 'rate-limits', where: { id: { exists: true } }, overrideAccess: true })
+  await payload.delete({
+    collection: 'rate-limits',
+    where: { id: { exists: true } },
+    overrideAccess: true,
+  })
 }

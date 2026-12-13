@@ -60,7 +60,8 @@
       "glutenFree": "Gluten-free",
       "lactoseFree": "Lactose-free",
       "raw": "Raw"
-    }
+    },
+    "downloadPdf": "Download the menu as PDF"
   },
   "gallery": {
     "filter": "Filter by category",

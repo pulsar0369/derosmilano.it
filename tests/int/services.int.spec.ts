@@ -37,16 +37,41 @@ describe('data retention', () => {
     const request = await payload.create({
       collection: 'reservation-requests',
       overrideAccess: true,
-      data: { status: 'requested', date: '2030-01-10', time: '20:00', guests: 2, name: 'Old', email: 'old@test.example', phone: '+39 333 1234567', consentAt: new Date().toISOString() },
+      data: {
+        status: 'requested',
+        date: '2030-01-10',
+        time: '20:00',
+        guests: 2,
+        name: 'Old',
+        email: 'old@test.example',
+        phone: '+39 333 1234567',
+        consentAt: new Date().toISOString(),
+      },
     })
     // Nothing is old enough today…
     await purgeExpiredData(payload, new Date())
-    expect((await payload.count({ collection: 'reservation-requests', where: { id: { equals: request.id } }, overrideAccess: true })).totalDocs).toBe(1)
+    expect(
+      (
+        await payload.count({
+          collection: 'reservation-requests',
+          where: { id: { equals: request.id } },
+          overrideAccess: true,
+        })
+      ).totalDocs,
+    ).toBe(1)
     // …but 25 months from now it is.
     const future = new Date()
     future.setUTCMonth(future.getUTCMonth() + 25)
     const deleted = await purgeExpiredData(payload, future)
     expect(deleted.reservationRequests).toBeGreaterThanOrEqual(1)
-    expect((await payload.count({ collection: 'reservation-requests', where: { id: { equals: request.id } }, overrideAccess: true })).totalDocs).toBe(0)
+    expect(
+      (
+        await payload.count({
+          collection: 'reservation-requests',
+          where: { id: { equals: request.id } },
+          overrideAccess: true,
+        })
+      ).totalDocs,
+    ).toBe(0)
   })
 })

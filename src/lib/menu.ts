@@ -35,3 +35,12 @@ export const formatPrice = (price: number | null | undefined, locale: string): s
     maximumFractionDigits: 2,
   }).format(price)
 }
+
+/** "1,2 MB" / "1.2 MB" for a file size in bytes (empty when unknown). */
+export const formatFileSize = (bytes: number | null | undefined, locale: string): string => {
+  if (!bytes || bytes <= 0) return ''
+  const mb = bytes / (1024 * 1024)
+  const value = mb >= 1 ? mb : bytes / 1024
+  const unit = mb >= 1 ? 'MB' : 'KB'
+  return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(value)} ${unit}`
+}
