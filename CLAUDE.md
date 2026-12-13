@@ -69,6 +69,10 @@ pnpm test:e2e                     # Playwright + axe; always via this script
 pnpm build
 ```
 
+To test a production build locally, build against a database that only migrations have touched
+(`DB_PUSH=false DATABASE_URL=<fresh db> pnpm vercel-build`). A database changed by `pnpm dev` (schema push)
+makes the production build stop at an interactive "dev mode" prompt.
+
 After changing a collection or global: `pnpm generate:types`, then `pnpm payload migrate:create <name>`
 and commit the migration. Design tokens live in `src/app/(frontend)/globals.css` (`@theme`); use
 the contrast-checked `*-deep` / `*-light` variants for small text.
