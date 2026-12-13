@@ -8,7 +8,8 @@ import type { RichBlock } from './lexical'
 export const PRIVACY: Record<'it' | 'en', { title: string; intro: string; body: RichBlock[] }> = {
   it: {
     title: 'Informativa privacy',
-    intro: 'Bozza in attesa di revisione legale. Come trattiamo i dati personali raccolti tramite questo sito.',
+    intro:
+      'Bozza in attesa di revisione legale. Come trattiamo i dati personali raccolti tramite questo sito.',
     body: [
       { h2: 'Titolare del trattamento' },
       '[DA COMPLETARE: ragione sociale, sede legale, P.IVA ed email di contatto del titolare.] Ristorante DeRos, Via Romagnosi 4, 20121 Milano.',
@@ -32,7 +33,8 @@ export const PRIVACY: Record<'it' | 'en', { title: string; intro: string; body: 
   },
   en: {
     title: 'Privacy notice',
-    intro: 'Draft awaiting legal review. How we process the personal data collected through this website.',
+    intro:
+      'Draft awaiting legal review. How we process the personal data collected through this website.',
     body: [
       { h2: 'Data controller' },
       '[TO BE COMPLETED: company name, registered office, VAT number and contact email of the data controller.] DeRos restaurant, Via Romagnosi 4, 20121 Milan, Italy.',

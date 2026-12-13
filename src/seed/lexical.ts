@@ -32,10 +32,14 @@ export const richText = (blocks: RichBlock[]) => ({
     blocks.map((block) => {
       if (typeof block === 'string') {
         const bold = block.match(/^\*\*(.+?)\*\*\s*(.*)$/)
-        return element('paragraph', bold ? [text(bold[1], 1), text(bold[2] ? ` ${bold[2]}` : '')] : [text(block)], {
-          textFormat: 0,
-          textStyle: '',
-        })
+        return element(
+          'paragraph',
+          bold ? [text(bold[1], 1), text(bold[2] ? ` ${bold[2]}` : '')] : [text(block)],
+          {
+            textFormat: 0,
+            textStyle: '',
+          },
+        )
       }
       if ('h2' in block) return element('heading', [text(block.h2)], { tag: 'h2' })
       if ('h3' in block) return element('heading', [text(block.h3)], { tag: 'h3' })
