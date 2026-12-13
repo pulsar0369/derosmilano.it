@@ -22,16 +22,35 @@ attuale: nulla è stato inventato, e dove manca un dato il sito lo lascia vuoto 
 2. Indirizzo email pubblico del ristorante.
 3. Indirizzo/i email a cui inviare le richieste di prenotazione e i messaggi dal sito.
 
-**Dati legali (per l'informativa privacy e cookie)** 4. Ragione sociale, Partita IVA e sede legale. 5. Per quanto tempo conservare le richieste di prenotazione e i messaggi? (proposta: 24 mesi)
+**Dati legali (per l'informativa privacy e cookie)**
 
-**Prenotazioni** 6. SevenRooms è il canale ufficiale per le prenotazioni? Quandoo e OpenTable sono ancora attivi?
+4. Ragione sociale, Partita IVA e sede legale.
+5. Per quanto tempo conservare le richieste di prenotazione e i messaggi? (proposta: 24 mesi)
 
-**Menù** 7. Il menù del sito è ancora attuale? Volete mostrare i prezzi? 8. Allergeni di ciascun piatto e indicazioni (vegetariano, senza glutine, ecc.). 9. Volete pubblicare la carta dei vini? È disponibile un menù in PDF approvato da voi? 10. Quali sono i vostri piatti "signature"? (ora mostriamo il carpaccio di tonno, gli spaghetti alle vongole
-e la triglia in tempura) 11. Correzioni di ortografia: "iukari" e "Cruditè" sono corretti così?
+**Prenotazioni**
 
-**Testi e immagini** 12. Potete rileggere i testi in italiano e in inglese (o indicarci chi può farlo)? 13. Volete presentare lo chef o lo staff? Se sì, con quali informazioni? 14. Recensioni da pubblicare: solo con il permesso scritto di ogni cliente. 15. Premi o articoli di stampa (solo quelli verificabili). 16. Logo in formato vettoriale (SVG/PDF/AI) e foto originali ad alta risoluzione, con il nome del fotografo.
+6. SevenRooms è il canale ufficiale per le prenotazioni? Quandoo e OpenTable sono ancora attivi?
 
-**Informazioni pratiche** 17. Fascia di prezzo (€€€ o €€€€). 18. Come arrivare: mezzi pubblici consigliati, parcheggi, accessibilità per persone con disabilità.
+**Menù**
+
+7. Il menù del sito è ancora attuale? Volete mostrare i prezzi?
+8. Allergeni di ciascun piatto e indicazioni (vegetariano, senza glutine, ecc.).
+9. Volete pubblicare la carta dei vini? È disponibile un menù in PDF approvato da voi?
+10. Quali sono i vostri piatti "signature"? (ora mostriamo il carpaccio di tonno, gli spaghetti alle vongole e la triglia in tempura)
+11. Correzioni di ortografia: "iukari" e "Cruditè" sono corretti così?
+
+**Testi e immagini**
+
+12. Potete rileggere i testi in italiano e in inglese (o indicarci chi può farlo)?
+13. Volete presentare lo chef o lo staff? Se sì, con quali informazioni?
+14. Recensioni da pubblicare: solo con il permesso scritto di ogni cliente.
+15. Premi o articoli di stampa (solo quelli verificabili).
+16. Logo in formato vettoriale (SVG/PDF/AI) e foto originali ad alta risoluzione, con il nome del fotografo.
+
+**Informazioni pratiche**
+
+17. Fascia di prezzo (€€€ o €€€€).
+18. Come arrivare: mezzi pubblici consigliati, parcheggi, accessibilità per persone con disabilità.
 
 Grazie mille!
 
