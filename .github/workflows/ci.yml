@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: deros
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci"
+          --health-interval 5s
+          --health-retries 10
+
+    env:
+      # Throwaway values for CI only. Real secrets belong in your hosting provider's settings.
+      DATABASE_URL: postgres://ci:ci@localhost:5432/deros
+      TEST_DATABASE_URL: postgres://ci:ci@localhost:5432/deros_test
+      PAYLOAD_SECRET: ci-only-secret-${{ github.run_id }}
+      CRON_SECRET: ci-only-cron-${{ github.run_id }}
+      NEXT_PUBLIC_SERVER_URL: http://localhost:3000
+      SITE_INDEXABLE: 'false'
+      # Only the committed migrations shape the database, exactly as on Vercel.
+      DB_PUSH: 'false'
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test:unit
+      - name: Create and migrate the test database
+        run: |
+          PGPASSWORD=ci psql -h localhost -U ci -d deros -c 'CREATE DATABASE deros_test'
+          DATABASE_URL=$TEST_DATABASE_URL pnpm payload migrate
+      - run: pnpm test:int
+      - name: Migrate and seed the main database
+        run: pnpm payload migrate && pnpm seed
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: End-to-end tests against the production build
+        run: |
+          pnpm start &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3000/ && break; sleep 1; done
+          E2E_BASE_URL=http://localhost:3000 pnpm test:e2e

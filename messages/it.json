@@ -1,0 +1,173 @@
+{
+  "nav": {
+    "home": "Home",
+    "ourStory": "La nostra storia",
+    "menu": "Menù",
+    "gallery": "Galleria",
+    "contact": "Contatti",
+    "location": "Dove siamo",
+    "reservations": "Prenota",
+    "book": "Prenota un tavolo",
+    "openMenu": "Apri il menu di navigazione",
+    "closeMenu": "Chiudi il menu di navigazione",
+    "skipToContent": "Vai al contenuto",
+    "primary": "Navigazione principale",
+    "footer": "Navigazione secondaria",
+    "language": "Lingua",
+    "switchLanguage": "English",
+    "homeLink": "DeRos, torna alla home"
+  },
+  "home": {
+    "viewMenu": "Scopri il menù",
+    "fullMenu": "Il menù completo",
+    "discoverStory": "La nostra storia",
+    "viewGallery": "Tutta la galleria",
+    "findUs": "Come raggiungerci",
+    "scroll": "Scorri"
+  },
+  "hours": {
+    "title": "Orari",
+    "closed": "Chiuso",
+    "lunch": "Pranzo",
+    "dinner": "Cena",
+    "unknown": "Orari in aggiornamento: contattaci per informazioni."
+  },
+  "menu": {
+    "allergens": "Allergeni",
+    "dietary": "Indicazioni",
+    "seasonal": "Di stagione",
+    "categories": "Sezioni del menù",
+    "empty": "Il menù è in aggiornamento. Contattaci per conoscere le proposte del giorno.",
+    "allergenNames": {
+      "gluten": "Glutine",
+      "crustaceans": "Crostacei",
+      "eggs": "Uova",
+      "fish": "Pesce",
+      "peanuts": "Arachidi",
+      "soybeans": "Soia",
+      "milk": "Latte",
+      "nuts": "Frutta a guscio",
+      "celery": "Sedano",
+      "mustard": "Senape",
+      "sesame": "Sesamo",
+      "sulphites": "Solfiti",
+      "lupin": "Lupini",
+      "molluscs": "Molluschi"
+    },
+    "dietaryNames": {
+      "vegetarian": "Vegetariano",
+      "vegan": "Vegano",
+      "glutenFree": "Senza glutine",
+      "lactoseFree": "Senza lattosio",
+      "raw": "Crudo"
+    }
+  },
+  "gallery": {
+    "filter": "Filtra per categoria",
+    "all": "Tutte",
+    "categories": {
+      "food": "Piatti",
+      "interior": "Sala",
+      "service": "Vini e servizio",
+      "experience": "Esperienza"
+    },
+    "open": "Ingrandisci: {alt}",
+    "close": "Chiudi",
+    "previous": "Immagine precedente",
+    "next": "Immagine successiva",
+    "counter": "{current} di {total}",
+    "empty": "La galleria è in aggiornamento."
+  },
+  "reservation": {
+    "externalTitle": "Prenota online",
+    "externalCta": "Prenota con {provider}",
+    "externalNote": "Si apre il sistema di prenotazione {provider} in una nuova scheda.",
+    "phoneTitle": "Prenota per telefono",
+    "callUs": "Chiamaci al {phone}",
+    "requestTitle": "Invia una richiesta di prenotazione",
+    "requestIntro": "Indica data, orario preferito e numero di ospiti: ti ricontatteremo per confermare.",
+    "disclaimer": "Questa è una richiesta, non una prenotazione confermata. Il tavolo è riservato solo dopo la nostra conferma via email o telefono.",
+    "date": "Data",
+    "time": "Orario preferito",
+    "timePlaceholder": "Scegli un orario",
+    "guests": "Ospiti",
+    "name": "Nome e cognome",
+    "email": "Email",
+    "phone": "Telefono",
+    "notes": "Richieste particolari (allergie, occasioni…)",
+    "notesHint": "Facoltativo",
+    "consent": "Ho letto l’<link>informativa privacy</link> e acconsento al trattamento dei miei dati per gestire la richiesta.",
+    "submit": "Invia la richiesta",
+    "sending": "Invio in corso…",
+    "sentTitle": "Richiesta inviata",
+    "sentBody": "Grazie: abbiamo ricevuto la tua richiesta di prenotazione.",
+    "sentNotConfirmed": "La prenotazione non è ancora confermata. Ti contatteremo al più presto per confermare la disponibilità.",
+    "sentEmail": "Se hai indicato un indirizzo email valido, riceverai un riepilogo della richiesta.",
+    "backHome": "Torna alla home",
+    "required": "obbligatorio"
+  },
+  "contact": {
+    "formTitle": "Scrivici",
+    "name": "Nome",
+    "email": "Email",
+    "phone": "Telefono (facoltativo)",
+    "subject": "Oggetto",
+    "message": "Messaggio",
+    "consent": "Ho letto l’<link>informativa privacy</link> e acconsento al trattamento dei miei dati per ricevere una risposta.",
+    "submit": "Invia il messaggio",
+    "sending": "Invio in corso…",
+    "success": "Grazie, il tuo messaggio è stato inviato. Ti risponderemo il prima possibile.",
+    "details": "Recapiti",
+    "address": "Indirizzo",
+    "phoneLabel": "Telefono",
+    "emailLabel": "Email",
+    "social": "Seguici"
+  },
+  "map": {
+    "title": "Mappa",
+    "load": "Mostra la mappa",
+    "notice": "La mappa è fornita da Google Maps. Caricandola, Google riceverà il tuo indirizzo IP e potrebbe usare cookie.",
+    "open": "Apri in Google Maps",
+    "frameTitle": "Mappa di {name}"
+  },
+  "errors": {
+    "checkFields": "Controlla i campi evidenziati.",
+    "generic": "Qualcosa è andato storto. Riprova o chiamaci.",
+    "rateLimited": "Troppi invii in poco tempo. Riprova più tardi o chiamaci.",
+    "spam": "Non è stato possibile inviare il modulo. Riprova.",
+    "unavailable": "Le richieste online non sono attive al momento. Chiamaci per prenotare.",
+    "nameRequired": "Inserisci il tuo nome.",
+    "emailInvalid": "Inserisci un indirizzo email valido.",
+    "phoneRequired": "Inserisci un numero di telefono.",
+    "phoneInvalid": "Inserisci un numero di telefono valido.",
+    "subjectRequired": "Inserisci un oggetto.",
+    "messageTooShort": "Il messaggio deve contenere almeno 10 caratteri.",
+    "consentRequired": "Per procedere è necessario accettare l’informativa privacy.",
+    "tooLong": "Il testo è troppo lungo.",
+    "dateInvalid": "Scegli una data valida.",
+    "dateInPast": "La data è già passata.",
+    "dateTooFar": "Accettiamo richieste solo per i prossimi mesi: chiamaci per date più lontane.",
+    "timeInvalid": "Scegli uno degli orari proposti.",
+    "tooSoon": "Per richieste con così poco preavviso, chiamaci.",
+    "guestsInvalid": "Indica il numero di ospiti.",
+    "guestsTooMany": "Per gruppi numerosi, chiamaci.",
+    "passwordRequired": "Inserisci la password."
+  },
+  "footer": {
+    "rights": "Tutti i diritti riservati.",
+    "privacy": "Privacy",
+    "cookies": "Cookie",
+    "vat": "P.IVA {vat}",
+    "follow": "Seguici su {platform}"
+  },
+  "notFound": {
+    "title": "Pagina non trovata",
+    "text": "La pagina che cerchi non esiste o è stata spostata.",
+    "back": "Torna alla home"
+  },
+  "common": {
+    "placeholderImage": "Immagine illustrativa",
+    "newTab": "(si apre in una nuova scheda)",
+    "draftNotice": "Contenuto in attesa di conferma da parte del ristorante."
+  }
+}

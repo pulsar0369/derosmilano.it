@@ -1,0 +1,173 @@
+{
+  "nav": {
+    "home": "Home",
+    "ourStory": "Our story",
+    "menu": "Menu",
+    "gallery": "Gallery",
+    "contact": "Contact",
+    "location": "Location",
+    "reservations": "Book",
+    "book": "Book a table",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "skipToContent": "Skip to content",
+    "primary": "Main navigation",
+    "footer": "Secondary navigation",
+    "language": "Language",
+    "switchLanguage": "Italiano",
+    "homeLink": "DeRos, back to the homepage"
+  },
+  "home": {
+    "viewMenu": "Discover the menu",
+    "fullMenu": "The full menu",
+    "discoverStory": "Our story",
+    "viewGallery": "See the gallery",
+    "findUs": "How to find us",
+    "scroll": "Scroll"
+  },
+  "hours": {
+    "title": "Opening hours",
+    "closed": "Closed",
+    "lunch": "Lunch",
+    "dinner": "Dinner",
+    "unknown": "Opening hours are being updated: please contact us."
+  },
+  "menu": {
+    "allergens": "Allergens",
+    "dietary": "Dietary",
+    "seasonal": "Seasonal",
+    "categories": "Menu sections",
+    "empty": "The menu is being updated. Contact us to hear today’s dishes.",
+    "allergenNames": {
+      "gluten": "Gluten",
+      "crustaceans": "Crustaceans",
+      "eggs": "Eggs",
+      "fish": "Fish",
+      "peanuts": "Peanuts",
+      "soybeans": "Soy",
+      "milk": "Milk",
+      "nuts": "Tree nuts",
+      "celery": "Celery",
+      "mustard": "Mustard",
+      "sesame": "Sesame",
+      "sulphites": "Sulphites",
+      "lupin": "Lupin",
+      "molluscs": "Molluscs"
+    },
+    "dietaryNames": {
+      "vegetarian": "Vegetarian",
+      "vegan": "Vegan",
+      "glutenFree": "Gluten-free",
+      "lactoseFree": "Lactose-free",
+      "raw": "Raw"
+    }
+  },
+  "gallery": {
+    "filter": "Filter by category",
+    "all": "All",
+    "categories": {
+      "food": "Dishes",
+      "interior": "Dining room",
+      "service": "Wine & service",
+      "experience": "Experience"
+    },
+    "open": "Enlarge: {alt}",
+    "close": "Close",
+    "previous": "Previous image",
+    "next": "Next image",
+    "counter": "{current} of {total}",
+    "empty": "The gallery is being updated."
+  },
+  "reservation": {
+    "externalTitle": "Book online",
+    "externalCta": "Book with {provider}",
+    "externalNote": "Opens the {provider} booking system in a new tab.",
+    "phoneTitle": "Book by phone",
+    "callUs": "Call us on {phone}",
+    "requestTitle": "Send a reservation request",
+    "requestIntro": "Tell us the date, your preferred time and the number of guests: we will get back to you to confirm.",
+    "disclaimer": "This is a request, not a confirmed reservation. Your table is reserved only once we confirm by email or phone.",
+    "date": "Date",
+    "time": "Preferred time",
+    "timePlaceholder": "Choose a time",
+    "guests": "Guests",
+    "name": "Full name",
+    "email": "Email",
+    "phone": "Phone",
+    "notes": "Special requests (allergies, occasions…)",
+    "notesHint": "Optional",
+    "consent": "I have read the <link>privacy notice</link> and agree to the processing of my data to handle this request.",
+    "submit": "Send request",
+    "sending": "Sending…",
+    "sentTitle": "Request sent",
+    "sentBody": "Thank you: we have received your reservation request.",
+    "sentNotConfirmed": "Your reservation is not confirmed yet. We will contact you shortly to confirm availability.",
+    "sentEmail": "If you entered a valid email address, you will receive a summary of your request.",
+    "backHome": "Back to the homepage",
+    "required": "required"
+  },
+  "contact": {
+    "formTitle": "Write to us",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "subject": "Subject",
+    "message": "Message",
+    "consent": "I have read the <link>privacy notice</link> and agree to the processing of my data in order to receive a reply.",
+    "submit": "Send message",
+    "sending": "Sending…",
+    "success": "Thank you, your message has been sent. We will reply as soon as possible.",
+    "details": "Contact details",
+    "address": "Address",
+    "phoneLabel": "Phone",
+    "emailLabel": "Email",
+    "social": "Follow us"
+  },
+  "map": {
+    "title": "Map",
+    "load": "Show the map",
+    "notice": "The map is provided by Google Maps. Loading it sends your IP address to Google, which may use cookies.",
+    "open": "Open in Google Maps",
+    "frameTitle": "Map of {name}"
+  },
+  "errors": {
+    "checkFields": "Please check the highlighted fields.",
+    "generic": "Something went wrong. Please try again or call us.",
+    "rateLimited": "Too many attempts in a short time. Please try again later or call us.",
+    "spam": "The form could not be sent. Please try again.",
+    "unavailable": "Online requests are not available right now. Please call us to book.",
+    "nameRequired": "Please enter your name.",
+    "emailInvalid": "Please enter a valid email address.",
+    "phoneRequired": "Please enter a phone number.",
+    "phoneInvalid": "Please enter a valid phone number.",
+    "subjectRequired": "Please enter a subject.",
+    "messageTooShort": "Your message must be at least 10 characters long.",
+    "consentRequired": "You need to accept the privacy notice to continue.",
+    "tooLong": "This text is too long.",
+    "dateInvalid": "Please choose a valid date.",
+    "dateInPast": "This date has already passed.",
+    "dateTooFar": "We accept requests for the coming months only: please call us for later dates.",
+    "timeInvalid": "Please choose one of the times offered.",
+    "tooSoon": "For requests at such short notice, please call us.",
+    "guestsInvalid": "Please enter the number of guests.",
+    "guestsTooMany": "For larger groups, please call us.",
+    "passwordRequired": "Please enter your password."
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "privacy": "Privacy",
+    "cookies": "Cookies",
+    "vat": "VAT {vat}",
+    "follow": "Follow us on {platform}"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for does not exist or has moved.",
+    "back": "Back to the homepage"
+  },
+  "common": {
+    "placeholderImage": "Illustrative image",
+    "newTab": "(opens in a new tab)",
+    "draftNotice": "Content awaiting confirmation by the restaurant."
+  }
+}

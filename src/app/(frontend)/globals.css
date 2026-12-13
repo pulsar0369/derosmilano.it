@@ -1,0 +1,141 @@
+@import 'tailwindcss';
+
+/*
+ * DeRos design tokens. Components use these names only (bg-olive, text-ivory…);
+ * never hard-code colours in components.
+ *
+ * Contrast (WCAG 2.2 AA, normal text needs 4.5:1):
+ *   ivory on olive 12.1 · charcoal on offwhite 14.3 · champagne on olive 4.9
+ *   champagne-deep on offwhite 6.1 / on ivory 5.1 · stone-deep on offwhite 6.0
+ *   champagne-light on olive 7.5 · stone-light on olive 6.2
+ * champagne and stone themselves are for large text, rules and decoration on light backgrounds.
+ */
+@theme {
+  --color-olive: #20241f;
+  --color-olive-soft: #2b3029;
+  --color-ivory: #e8e1d5;
+  --color-champagne: #a58b68;
+  --color-champagne-deep: #6e5a3e;
+  --color-champagne-light: #c4b08f;
+  --color-stone: #77776b;
+  --color-stone-deep: #5f5f55;
+  --color-stone-light: #a3a396;
+  --color-offwhite: #f8f6f1;
+  --color-charcoal: #252520;
+  --color-error: #9b2c1f;
+  --color-error-light: #f0a99f;
+  --color-success: #2f5d3a;
+
+  --font-display: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+  --font-display-italic: var(--font-cormorant-italic), 'Cormorant Garamond', Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--letter-spacing: 0.24em;
+  --text-eyebrow--line-height: 1.4;
+
+  --tracking-display: 0.04em;
+  --tracking-wide-caps: 0.18em;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --container-prose: 40rem;
+  --container-site: 84rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-offwhite text-charcoal font-sans antialiased;
+    font-feature-settings: 'kern', 'liga';
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-light;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-ivory);
+  }
+
+  ::selection {
+    @apply bg-champagne text-olive;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-sans text-eyebrow font-medium uppercase;
+  }
+
+  /* Rich text from the CMS. */
+  .prose-deros {
+    @apply text-base leading-relaxed text-charcoal/90 md:text-lg;
+  }
+  .prose-deros > * + * {
+    @apply mt-5;
+  }
+  .prose-deros h2,
+  .prose-deros h3 {
+    @apply mt-10 font-display text-2xl text-charcoal md:text-3xl;
+  }
+  .prose-deros a {
+    @apply text-champagne-deep underline decoration-champagne/50 underline-offset-4 hover:decoration-champagne-deep;
+  }
+  .prose-deros ul {
+    @apply list-disc pl-6;
+  }
+  .prose-deros ol {
+    @apply list-decimal pl-6;
+  }
+  .prose-deros strong {
+    @apply font-semibold text-charcoal;
+  }
+}
+
+@utility reveal {
+  animation: reveal 0.9s var(--ease-out-soft) both;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
