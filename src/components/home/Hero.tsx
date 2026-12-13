@@ -19,6 +19,21 @@ export async function Hero({ hero }: { hero: HomePage['hero'] }) {
           >
             {hero?.heading || 'DeRos'}
           </h1>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 240 16"
+            className="mt-6 h-4 w-48 text-champagne sm:w-60"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.25"
+            strokeLinecap="round"
+          >
+            <path
+              pathLength={1}
+              className="wave-draw"
+              d="M1 8c10-6 20-6 30 0s20 6 30 0 20-6 30 0 20 6 30 0 20-6 30 0 20 6 30 0 20-6 30 0 20 6 29 0"
+            />
+          </svg>
           {hero?.text ? (
             <p className="reveal mt-8 max-w-md text-base leading-relaxed text-ivory/80 [animation-delay:160ms] md:text-lg">{hero.text}</p>
           ) : null}
@@ -36,6 +51,7 @@ export async function Hero({ hero }: { hero: HomePage['hero'] }) {
           priority
           sizes="(min-width: 1024px) 58vw, 100vw"
           className="h-[62svh] min-h-80 lg:col-span-7 lg:h-auto"
+          imgClassName="hero-zoom"
           placeholderLabel={tCommon('placeholderImage')}
         />
       </div>

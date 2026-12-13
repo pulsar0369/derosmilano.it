@@ -357,3 +357,19 @@ SEO scores 69 on every page **only because of the deliberate staging `noindex`**
 - **Tests:** unit (number validation and link building), integration (the admin rejects numbers without a country
   code), end-to-end (the "coming soon" note, no wa.me link without a number) and axe accessibility checks with the button shown.
   - Results: 44 unit, 19 integration and 68 end-to-end tests pass.
+
+## 14. Added after the report: attention animations
+
+- **Logo:** a gold light sweeps across the DeRos logo when a page opens, and again on hover or keyboard focus.
+- **Homepage hero:** the photo settles in with a slow zoom, and a thin champagne wave line draws itself under the title.
+- **Photos on the homepage:** they open like a curtain as they scroll into view (browsers with scroll-driven
+  animations; elsewhere they simply show).
+- **WhatsApp button:** three soft pulse rings two seconds after a page opens, then it stays still.
+- **Accessibility:** every animation is short and runs once (or on hover / while scrolling), so nothing keeps moving
+  for more than 5 seconds (WCAG 2.2.2). All of them are turned off for visitors whose device asks for reduced motion.
+  Text is never hidden by them, and the zoom moves the hero image without delaying it, so page speed is unaffected.
+- **Code:** CSS only, no new dependencies: `logo-shine`, `hero-zoom`, `wave-draw`, `image-reveal` and
+  `attention-pulse` in `src/app/(frontend)/globals.css`.
+- **Tests:** lint, typecheck, 44 unit, 19 integration and the full end-to-end suite (68 passed, 8 skipped), including
+  axe scans of every page. The axe test now waits only for timed animations, because scroll-linked ones finish
+  only when scrolled to (they clip images, never text).

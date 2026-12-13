@@ -24,7 +24,7 @@ export async function Dishes({ section, items }: { section: HomePage['dishes']; 
                 <CmsImage
                   media={item.image}
                   sizes="(min-width: 1024px) 28vw, (min-width: 640px) 45vw, 100vw"
-                  className="aspect-[4/5] w-full"
+                  className="image-reveal aspect-[4/5] w-full"
                   imgClassName="transition-transform duration-[1.2s] ease-out-soft hover:scale-[1.03]"
                   placeholderLabel={tCommon('placeholderImage')}
                 />

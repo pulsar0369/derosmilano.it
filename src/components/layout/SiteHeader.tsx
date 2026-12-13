@@ -15,7 +15,7 @@ export async function SiteHeader() {
   return (
     <header className="on-dark sticky top-0 z-50 border-b border-ivory/10 bg-olive">
       <div className="mx-auto flex h-20 w-full max-w-site items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
-        <Link href="/" aria-label={t('homeLink')} className="relative z-50 inline-flex shrink-0 items-center">
+        <Link href="/" aria-label={t('homeLink')} className="logo-shine z-50 inline-flex shrink-0 items-center">
           <Image src="/brand/deros-logo-ivory.png" alt="" width={600} height={293} sizes="100px" loading="eager" className="h-10 w-auto sm:h-11" />
         </Link>
 

@@ -139,3 +139,129 @@
     transform: none;
   }
 }
+
+/*
+ * Attention animations. Each one is short and runs once (or on hover / while scrolling),
+ * so nothing keeps moving for more than 5 seconds (WCAG 2.2.2). The reduced-motion rule
+ * in the base layer turns them all off for visitors who ask for less motion.
+ */
+
+/* A champagne light sweeps across the logo on load and again on hover. The light is
+   masked by the logo itself, so only the letters shine. */
+@utility logo-shine {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      105deg,
+      transparent 36%,
+      rgb(201 160 92 / 0.9) 44%,
+      rgb(240 212 150) 50%,
+      rgb(201 160 92 / 0.9) 56%,
+      transparent 64%
+    );
+    background-size: 300% 100%;
+    background-position: 85% 0;
+    mask: url('/brand/deros-logo-ivory.png') center / contain no-repeat;
+    animation: logo-shine 1.8s 0.6s ease-in-out both;
+  }
+  &:hover::after,
+  &:focus-visible::after {
+    animation: logo-shine-again 1.2s ease-in-out both;
+  }
+}
+
+@keyframes logo-shine {
+  from {
+    background-position: 85% 0;
+  }
+  to {
+    background-position: 15% 0;
+  }
+}
+
+@keyframes logo-shine-again {
+  from {
+    background-position: 85% 0;
+  }
+  to {
+    background-position: 15% 0;
+  }
+}
+
+/* The hero photo settles in with a slow zoom (transform only, so the image is visible
+   from the first frame and loading speed is unchanged). */
+@utility hero-zoom {
+  animation: hero-zoom 4.5s var(--ease-out-soft) both;
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* A thin wave line draws itself under the hero title. */
+@utility wave-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: wave-draw 2.2s 0.6s var(--ease-out-soft) forwards;
+}
+
+@keyframes wave-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Photos open like a curtain as they scroll into view. Only in browsers with
+   scroll-driven animations and when the visitor has not asked for less motion. */
+@utility image-reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: image-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}
+
+@keyframes image-reveal {
+  from {
+    clip-path: inset(14% 10% 14% 10%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* Three soft rings around the floating WhatsApp button shortly after the page loads. */
+@utility attention-pulse {
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    border: 2px solid var(--color-champagne);
+    pointer-events: none;
+    opacity: 0;
+    animation: attention-pulse 1.4s 2s ease-out 3;
+  }
+}
+
+@keyframes attention-pulse {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}

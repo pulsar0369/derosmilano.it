@@ -16,7 +16,7 @@ export async function Intro({ intro }: { intro: HomePage['intro'] }) {
         <CmsImage
           media={intro.image}
           sizes="(min-width: 1024px) 30vw, (min-width: 640px) 60vw, 100vw"
-          className="aspect-[4/5] w-full max-w-md lg:col-span-4"
+          className="image-reveal aspect-[4/5] w-full max-w-md lg:col-span-4"
           placeholderLabel={tCommon('placeholderImage')}
         />
         <div className="lg:col-span-7 lg:col-start-6">

@@ -25,7 +25,7 @@ export async function Experience({ section }: { section: HomePage['experience'] 
             <CmsImage
               media={images[0]}
               sizes="(min-width: 1024px) 24vw, 50vw"
-              className="row-span-2 aspect-[3/5] h-full"
+              className="image-reveal row-span-2 aspect-[3/5] h-full"
               placeholderLabel={tCommon('placeholderImage')}
             />
             {images.slice(1).map((image) => (
@@ -33,7 +33,7 @@ export async function Experience({ section }: { section: HomePage['experience'] 
                 key={typeof image === 'object' ? image.id : image}
                 media={image}
                 sizes="(min-width: 1024px) 24vw, 50vw"
-                className="aspect-[4/5]"
+                className="image-reveal aspect-[4/5]"
                 placeholderLabel={tCommon('placeholderImage')}
               />
             ))}

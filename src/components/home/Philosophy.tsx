@@ -14,7 +14,7 @@ export async function Philosophy({ section }: { section: HomePage['philosophy'] 
         <CmsImage
           media={section.image}
           sizes="(min-width: 1024px) 50vw, 100vw"
-          className="aspect-[4/3] lg:aspect-auto lg:min-h-[44rem]"
+          className="image-reveal aspect-[4/3] lg:aspect-auto lg:min-h-[44rem]"
           placeholderLabel={tCommon('placeholderImage')}
         />
         <div className="flex items-center px-5 py-20 sm:px-8 lg:px-16 lg:py-28 xl:pr-[max(4rem,calc((100vw-84rem)/2+3rem))]">

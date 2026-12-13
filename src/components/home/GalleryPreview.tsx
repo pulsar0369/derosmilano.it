@@ -54,7 +54,7 @@ export async function GalleryPreview({
                       ? '100vw'
                       : '(min-width: 768px) 25vw, 50vw'
                 }
-                className="h-full w-full"
+                className="image-reveal h-full w-full"
                 placeholderLabel={tCommon('placeholderImage')}
               />
             </li>

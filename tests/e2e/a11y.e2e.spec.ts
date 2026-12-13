@@ -7,9 +7,12 @@ import { PAGES } from './helpers'
 for (const path of PAGES) {
   test(`no accessibility violations on ${path}`, async ({ page }) => {
     await page.goto(path)
-    // Check the final state, not text half-way through its fade-in animation.
+    // Check the final state, not text half-way through its fade-in animation. Scroll-linked
+    // photo reveals only finish when scrolled to; they clip images, never text.
     await page.waitForFunction(() =>
-      document.getAnimations().every((a) => a.playState === 'finished'),
+      document
+        .getAnimations()
+        .every((a) => a.timeline !== document.timeline || a.playState === 'finished'),
     )
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])

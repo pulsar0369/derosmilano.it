@@ -39,7 +39,7 @@ export function WhatsAppIcon({ className }: { className?: string }) {
 }
 
 const FLOATING_CLASSES = cn(
-  'on-dark fixed right-4 z-30 inline-flex h-14 w-14 items-center justify-center rounded-full border border-champagne/40 bg-olive text-ivory shadow-lg shadow-charcoal/20 transition-colors hover:bg-charcoal hover:text-champagne-light sm:right-6 print:hidden',
+  'attention-pulse on-dark fixed right-4 z-30 inline-flex h-14 w-14 items-center justify-center rounded-full border border-champagne/40 bg-olive text-ivory shadow-lg shadow-charcoal/20 transition-colors hover:bg-charcoal hover:text-champagne-light sm:right-6 print:hidden',
   'bottom-[max(1rem,env(safe-area-inset-bottom))] sm:bottom-6',
 )
 
